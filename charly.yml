@@ -14,7 +14,7 @@ github-runner:
             # newuidmap/newgidmap file-caps + containers/storage/policy configs all
             # come from container-nesting. This layer carries only the
             # runner-specific pieces (R3 — no duplication).
-            - '@github.com/opencharly/layer-container-nesting:v2026.321.0754'
+            - '@github.com/opencharly/layer-container-nesting:v2026.338.0835'
         distro:
             arch:
                 package:
