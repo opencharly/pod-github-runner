@@ -14,7 +14,7 @@ github-runner:
             # newuidmap/newgidmap file-caps + containers/storage/policy configs all
             # come from container-nesting. This layer carries only the
             # runner-specific pieces (R3 — no duplication).
-            - '@github.com/opencharly/layer-container-nesting:v2026.338.0835'
+            - '@github.com/opencharly/layer-container-nesting:v2026.342.2201'
         distro:
             arch:
                 package:
@@ -114,9 +114,10 @@ github-runner:
                     - strace     # diagnostics: syscall-level failure analysis
                     - openbsd-netcat # nc — network diagnostics (no gnu-netcat present)
                     - bind       # dig/nslookup/host — DNS diagnostics
-        volume:
-            - name: state
-              path: ~/actions-runner
+        mount:
+            state:
+                path: ~/actions-runner
+                lease: exclusive
         env:
             RUNNER_WORK_DIR: "${HOME}/actions-runner/_work"
             # UTF-8, because this image ships NO generated locale: `locale` reports LANG
