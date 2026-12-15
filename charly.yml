@@ -178,9 +178,8 @@ github-runner:
                   --token "${RUNNER_TOKEN}"
         service:
             - name: github-runner
-              exec: "%(ENV_HOME)s/actions-runner/run.sh"
+              exec: "sh -c 'cd %(ENV_HOME)s/actions-runner && exec %(ENV_HOME)s/actions-runner/run.sh'"
               restart: always
-              working_directory: "%(ENV_HOME)s/actions-runner"
               enable: true
               scope: system
         plan:
